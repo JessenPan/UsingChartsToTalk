@@ -51,7 +51,8 @@ Use English for all future course communication and learning materials unless th
 
 **Charting standard**
 
-- Use Apache ECharts for HTML charts, dashboards, and chart comparisons. Load version 6.1.0 from `https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js` so demos open directly with an internet connection and no build step.
+- Use Apache ECharts for HTML charts, dashboards, and chart comparisons. Load the shared copy at `vendor/echarts/6.1.0/echarts.min.js` through a relative script path. For `sessions/<session-id>/demo.html`, use `../../vendor/echarts/6.1.0/echarts.min.js`.
+- Store any additional JavaScript libraries needed by a demo under `vendor/` and load them through relative paths. Verify that each demo opens directly from disk and renders offline without a build step.
 - Use ECharts series and components for rendering, labels, legends, and interaction. For charts that need a different visual encoding, use an ECharts custom series where practical.
 - Use readable labels, consistent category colors within a demo, and accent colors that guide the reader's attention. Use tooltips for precise values. Keep the decision question, units, time range, and important data limits visible on the page.
 - Check desktop and narrow layouts in a browser. Make sure labels and legends fit, percentages use the intended denominator, and the data or conclusion can still be read without hovering.
