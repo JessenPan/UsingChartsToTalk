@@ -35,6 +35,12 @@ def cmd_status(_: argparse.Namespace) -> None:
     print(f"模块：{state['current_module']} {state['current_module_title']}")
     print(f"会话：{state['current_session']}")
     print(f"状态：{state['status']}")
+    level = state.get("current_level")
+    if level:
+        label = level.get("label_zh", level.get("name", level["id"]))
+        status = level.get("status", "")
+        suffix = f"（{status}）" if status else ""
+        print(f"等级：{level['id']} {label}{suffix}")
     print(f"下一步：{state['next_action']}")
     if state.get("review_queue"):
         print("到期复习：")

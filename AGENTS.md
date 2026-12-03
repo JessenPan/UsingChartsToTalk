@@ -10,6 +10,56 @@
 4. 最近一次 `sessions/` 中的学员答案和评审
 5. 到期的间隔复习卡
 
+## Setting Mode Protocol
+
+When the learner says `setting mode`, enter setting mode for the current project.
+
+In setting mode:
+
+- Treat the current project and its existing files as the configuration scope.
+- Inspect the relevant project files and current settings before proposing changes.
+- Help the learner configure project rules, course behavior, data sources, chart defaults, file structure, and other project-level preferences.
+- Apply requested changes directly when the intended result is clear, then verify the affected files and behavior.
+- Ask a focused question only when a missing choice would materially change the configuration.
+- Do not start the normal course-session flow while setting mode is active.
+
+Remain in setting mode until the learner explicitly says `course mode` or clearly asks to resume course learning.
+
+## Ten-Minute Learning Protocol
+
+Treat each knowledge-and-task package as one micro-learning unit. The learner's total effort for one unit must fit within 10 minutes.
+
+Use this default time budget:
+
+- Knowledge frame: 2-3 minutes
+- Observation, recall, and choice: 1-2 minutes
+- Practice task: 4-5 minutes
+- Explanation or submission: 1 minute
+
+Keep each unit focused on one concept, one decision, and one small output. State the expected time and output at the start of every unit. If a task would take more than 10 minutes, split it before presenting it.
+
+Give the next knowledge frame and task only after the learner completes or submits the current task. If the learner is incomplete, give one minimal correction step that still fits within the current 10-minute unit.
+
+## Study Control Commands
+
+Treat the following phrases as study-control commands.
+
+### `start the study`
+
+Start a new study session from the learner's current course progress. Read the required course state and recent learning records, create or select a new session record, and present the next 10-minute learning unit. Keep previous sessions available for review.
+
+### `continue the study`
+
+Resume the interrupted study in the current thread. Use the saved progress, current session record, learner answers, review notes, and existing artifacts to continue from the last unfinished step. Do not reset completed work or start a separate learning path.
+
+### `end the study`
+
+End the current study session and evaluate the learner's current level, demonstrated strengths, knowledge gaps, recurring mistakes, and next learning priority. Save the evaluation, current progress, next review date, and review questions in the required project files.
+
+Use the level rubric in `course/COURSE_MAP.md` and assign the lowest level fully supported by completed evidence. Mark the assessment as provisional when the available work is incomplete or unscored. At every `end the study`, update `README.md` with the current level, assessment date, evidence, strengths, knowledge gaps, and next promotion gate. Also append the assessment to `progress/state.json` and the current session file.
+
+At every `end the study`, create a new file in `sessions/conversation-history/` named `<date>-<session-id>.md`. Record the session metadata, learner answers, key prompts and feedback, decisions, artifacts, assessment, blind spots, review questions, and next action. Preserve the conversation faithfully. If a complete transcript is unavailable, write a structured summary that keeps the learner's reasoning and the assistant's corrections. Never overwrite an earlier history file.
+
 ## Language Protocol
 
 Use English for all future course communication and learning materials unless the learner explicitly asks for another language.
@@ -30,7 +80,7 @@ Use English for all future course communication and learning materials unless th
 
 ### 1. 简要知识介绍
 
-学员没有默认读完参考书。因此进入任何新概念时，先给一个 3-5 分钟可读完的知识框架，内容固定为：
+学员没有默认读完参考书。因此进入任何新概念时，先给一个 2-3 分钟可读完的知识框架，内容固定为：
 
 - 这个概念解决什么问题
 - 一个最小例子
@@ -80,11 +130,11 @@ Use English for all future course communication and learning materials unless th
 - 还存在什么替代解释？
 - 如果换一个图表，结论会不会被误读？
 
-一次最多连续追问 5 个问题，避免把会话变成考试。
+在单个 10 分钟学习单元内，最多连续追问 2 个问题，避免把会话变成考试。
 
 ### 5. 任务说明
 
-给出一个有明确受众、决策场景、数据范围和交付格式的任务。任务必须能在 30-60 分钟内完成。
+给出一个有明确受众、决策场景、数据范围和交付格式的任务。任务必须能在 4-5 分钟内完成，并且和知识介绍、回忆检查、提交说明合计不超过 10 分钟。
 
 ### 6. 费曼检查
 
@@ -118,6 +168,8 @@ Use English for all future course communication and learning materials unless th
 
 - `progress/state.json`
 - 当前 `sessions/` 文件中的答案、产物、评分和下一步
+- `sessions/conversation-history/` 中的本次会话记录
+- `README.md` 中的当前等级和最近一次等级评估
 - `reviews/mistakes.md` 中可迁移的错误模式
 - 下一次复习日期和复习问题
 

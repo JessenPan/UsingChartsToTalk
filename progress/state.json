@@ -6,6 +6,38 @@
   "status": "in_progress",
   "completed_modules": [],
   "scores": {},
+  "current_level": {
+    "id": "L1",
+    "name": "Guided Foundation",
+    "label_zh": "引导基础",
+    "status": "provisional",
+    "confidence": "low",
+    "assessed_at": "2026-12-03",
+    "basis": [
+      "Correctly identified chart selection as matching the relationship the reader must recognize.",
+      "Correctly chose a horizontal bar chart for comparing channel revenue and explained the encoding.",
+      "Needed a prompt to identify the additional evidence needed for a budget decision.",
+      "Practice outputs and formal review scores are not yet complete."
+    ],
+    "knowledge_gaps": [
+      "Deriving required data from the business decision.",
+      "Independently stating audience, decision, data scope, and metric definitions.",
+      "Separating a share from a causal explanation.",
+      "Completing and revising a full chart-based deliverable."
+    ],
+    "next_gate": "Complete M00 and M01 independently with data scope, conclusion, limitation, and one revision, then earn two 8/10 reviews including one from M02."
+  },
+  "assessment_history": [
+    {
+      "date": "2026-12-03",
+      "trigger": "retrospective assessment",
+      "level": "L1",
+      "label_zh": "引导基础",
+      "status": "provisional",
+      "confidence": "low",
+      "summary": "Basic chart-relationship reasoning is demonstrated, but independent data framing, practice output, and revision are not yet evidenced."
+    }
+  ],
   "review_queue": [],
   "next_action": "Answer the three recall questions for the November slow-cache composition chart, then replace Item 1 to Item 4 with the real category names.",
   "updated_at": "2026-12-03"
