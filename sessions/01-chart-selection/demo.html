@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M01 Chart Selection Demo</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #687386;
+      --line: #e3e8ef;
+      --panel: #ffffff;
+      --page: #f4f7fb;
+      --blue: #356ae6;
+      --orange: #e49a32;
+      --shadow: 0 16px 40px rgba(23, 32, 51, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { max-width: 1160px; margin: 0 auto; padding: 40px 24px 56px; }
+    header { max-width: 820px; }
+    .eyebrow { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 8px 0 8px; font-size: clamp(30px, 5vw, 48px); line-height: 1.05; letter-spacing: -.04em; }
+    .lede { margin: 0; color: var(--muted); font-size: 17px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 18px; }
+    button {
+      appearance: none; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+      padding: 10px 15px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer;
+      transition: border-color .2s ease, background .2s ease, color .2s ease, transform .2s ease;
+    }
+    button:hover, button:focus-visible { border-color: var(--blue); outline: none; transform: translateY(-1px); }
+    button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 20px; align-items: stretch; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+    .chart-card { min-width: 0; padding: 24px 24px 14px; }
+    .chart-title { margin: 0; font-size: 20px; font-weight: 800; }
+    .chart-subtitle { margin: 4px 0 4px; color: var(--muted); }
+    #chart { width: 100%; height: 480px; }
+    .notes { display: grid; align-content: start; gap: 0; padding: 24px; }
+    .notes h2 { margin: 0 0 8px; font-size: 15px; }
+    .notes p { margin: 0 0 22px; color: var(--muted); }
+    .callout { border-left: 4px solid var(--orange); padding: 12px 0 12px 14px; color: #6d4a18 !important; background: #fff8ea; border-radius: 0 10px 10px 0; }
+    .footer { margin: 18px 0 0; color: var(--muted); font-size: 13px; }
+    @media (max-width: 820px) {
+      main { padding: 28px 14px 40px; }
+      .layout { grid-template-columns: 1fr; }
+      #chart { height: 420px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">M01 / Chart Selection</div>
+      <h1>Different questions need different charts</h1>
+      <p class="lede">Switch views and notice which chart makes each question easiest to answer.</p>
+    </header>
+
+    <div class="toolbar" role="group" aria-label="Chart views">
+      <button data-view="compare" aria-pressed="true">Compare</button>
+      <button data-view="share" aria-pressed="false">Composition</button>
+      <button data-view="trend" aria-pressed="false">Trend</button>
+    </div>
+
+    <section class="layout">
+      <article class="card chart-card">
+        <p class="chart-title" id="chartTitle"></p>
+        <p class="chart-subtitle" id="chartSubtitle"></p>
+        <div id="chart" role="img" aria-labelledby="chartTitle" aria-describedby="chartSubtitle"></div>
+      </article>
+      <aside class="card notes">
+        <h2>Decision question</h2>
+        <p id="question"></p>
+        <h2>Good for</h2>
+        <p id="fit"></p>
+        <h2>Possible misreading</h2>
+        <p class="callout" id="risk"></p>
+      </aside>
+    </section>
+    <p class="footer">Synthetic practice data. Attributed channel revenue alone does not prove incremental profit or determine budget allocation.</p>
+  </main>
+
+  <script>
+    const channels = [
+      ['Paid Search', 176640], ['Social Media', 103530], ['Content Marketing', 96320],
+      ['Customer Retention', 203300], ['Partners', 88200]
+    ];
+    const months = [
+      ['Jan', 182000], ['Feb', 176000], ['Mar', 205000], ['Apr', 218000],
+      ['May', 231000], ['Jun', 226000], ['Jul', 249000], ['Aug', 258000],
+      ['Sep', 247000], ['Oct', 276000], ['Nov', 301000], ['Dec', 338000]
+    ];
+    const palette = ['#2854bc', '#10766e', '#946009', '#b74844', '#7255ae'];
+    const rankedChannels = [...channels].sort((a, b) => b[1] - a[1]);
+    const chart = echarts.init(document.querySelector('#chart'));
+    const title = document.querySelector('#chartTitle');
+    const subtitle = document.querySelector('#chartSubtitle');
+    const question = document.querySelector('#question');
+    const fit = document.querySelector('#fit');
+    const risk = document.querySelector('#risk');
+    const money = value => `¥${Math.round(value / 1000)}k`;
+    const moneyFull = value => `¥${value.toLocaleString('en-US')}`;
+
+    function commonOption() {
+      return {
+        animationDuration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 330,
+        color: palette,
+        tooltip: { trigger: 'item', formatter: params => `${params.name}<br><strong>${moneyFull(params.value)}</strong>` },
+        textStyle: { fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif' }
+      };
+    }
+
+    function drawCompare() {
+      title.textContent = 'Which channel has the highest revenue?';
+      subtitle.textContent = 'Attributed revenue in CNY · Reporting period unspecified';
+      question.textContent = 'If the manager needs a channel ranking, what should the reader compare quickly?';
+      fit.textContent = 'Compare category size, rank, or gap. Horizontal bars also leave room for long category names.';
+      risk.textContent = 'Highest revenue is not the same as highest return on spend. A larger budget may not create proportional growth.';
+      chart.setOption({
+        ...commonOption(),
+        grid: { left: 8, right: 48, top: 20, bottom: 32, outerBoundsMode: 'same' },
+        xAxis: { type: 'value', axisLabel: { formatter: value => money(value) }, splitLine: { lineStyle: { color: '#e9edf3' } } },
+        yAxis: {
+          type: 'category',
+          inverse: true,
+          data: rankedChannels.map(([name]) => name),
+          axisTick: { show: false },
+          axisLine: { show: false },
+          axisLabel: { width: 94, overflow: 'break', interval: 0 }
+        },
+        series: [{
+          type: 'bar',
+          barMaxWidth: 32,
+          data: rankedChannels.map(([name, value]) => ({
+            value,
+            itemStyle: { color: palette[channels.findIndex(channel => channel[0] === name)], borderRadius: [0, 6, 6, 0] }
+          })),
+          label: { show: true, position: 'right', formatter: params => money(params.value), fontWeight: 700, color: '#172033' }
+        }]
+      }, true);
+    }
+
+    function drawShare() {
+      title.textContent = 'What makes up total revenue?';
+      subtitle.textContent = 'Share of attributed revenue in CNY · Reporting period unspecified';
+      question.textContent = 'If the manager needs the revenue mix, which channels make up the whole?';
+      fit.textContent = 'Use it when there are few categories, the total matters, and the reader cares about structure.';
+      risk.textContent = 'Sector angles are hard to compare precisely. Many categories or small differences make the chart difficult to read.';
+      const total = channels.reduce((sum, item) => sum + item[1], 0);
+      chart.setOption({
+        ...commonOption(),
+        tooltip: { trigger: 'item', formatter: params => `${params.name}<br><strong>${moneyFull(params.value)}</strong> · ${params.percent}%` },
+        legend: { bottom: 12, left: 'center', selectedMode: false, textStyle: { color: '#172033' } },
+        series: [{
+          type: 'pie',
+          radius: ['40%', '75%'],
+          center: ['50%', '44%'],
+          itemStyle: { borderColor: '#fff', borderWidth: 3 },
+          label: { show: true, position: 'inside', formatter: params => `${params.percent}%`, fontWeight: 800, color: '#fff' },
+          emphasis: { scale: true, scaleSize: 5 },
+          data: channels.map(([name, value]) => ({ name, value }))
+        }],
+        graphic: [
+          { type: 'text', left: 'center', top: '39%', silent: true, style: { text: money(total), fill: '#172033', fontSize: 21, fontWeight: 800 } },
+          { type: 'text', left: 'center', top: '45%', silent: true, style: { text: 'Total revenue', fill: '#687386', fontSize: 12 } }
+        ]
+      }, true);
+    }
+
+    function drawTrend() {
+      title.textContent = 'How does revenue change over time?';
+      subtitle.textContent = 'Monthly revenue in CNY · January to December 2025';
+      question.textContent = 'If the manager needs to judge growth or a turning point, what should be visible?';
+      fit.textContent = 'Show direction, pace, peaks, dips, or unusual changes in a time series.';
+      risk.textContent = 'A trend shows change but does not explain the cause. Do not turn simultaneous movement into a causal claim.';
+      chart.setOption({
+        ...commonOption(),
+        grid: { left: 55, right: 35, top: 28, bottom: 45 },
+        tooltip: { trigger: 'axis', valueFormatter: value => moneyFull(value) },
+        xAxis: { type: 'category', boundaryGap: false, data: months.map(item => item[0]), axisTick: { show: false } },
+        yAxis: { type: 'value', min: 160000, max: 350000, axisLabel: { formatter: value => money(value) }, splitLine: { lineStyle: { color: '#e9edf3' } } },
+        series: [{
+          type: 'line',
+          symbol: 'circle',
+          symbolSize: 8,
+          data: months.map(([, value]) => value),
+          lineStyle: { width: 3, color: '#2854bc' },
+          itemStyle: { color: '#2854bc', borderColor: '#fff', borderWidth: 2 }
+        }]
+      }, true);
+    }
+
+    function render(view) {
+      document.querySelectorAll('button[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+      ({ compare: drawCompare, share: drawShare, trend: drawTrend })[view]();
+    }
+
+    document.querySelectorAll('button[data-view]').forEach(button => button.addEventListener('click', () => render(button.dataset.view)));
+    window.addEventListener('resize', () => chart.resize());
+    render('compare');
+  </script>
+</body>
+</html>
