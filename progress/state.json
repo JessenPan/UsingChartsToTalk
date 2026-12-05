@@ -2,28 +2,37 @@
   "course": "用图表说话：实践型学习系统",
   "current_module": "M01",
   "current_module_title": "图表选择：先决定要表达的关系",
-  "current_session": "02-pie-chart",
+  "current_session": "03-chart-selection",
   "status": "in_progress",
+  "mode": "course",
+  "interaction_mode": "sequential_single_task",
+  "interaction_rule": "Present exactly one learner-facing question or task at a time and wait for the response before continuing.",
   "completed_modules": [],
-  "scores": {},
+  "scores": {
+    "02-pie-chart": 8
+  },
   "current_level": {
     "id": "L1",
     "name": "Guided Foundation",
     "label_zh": "引导基础",
     "status": "provisional",
-    "confidence": "low",
+    "confidence": "medium-low",
     "assessed_at": "2026-12-03",
     "basis": [
-      "Correctly identified chart selection as matching the relationship the reader must recognize.",
+      "Identified chart selection as matching the relationship the reader must recognize.",
       "Correctly chose a horizontal bar chart for comparing channel revenue and explained the encoding.",
-      "Needed a prompt to identify the additional evidence needed for a budget decision.",
-      "Practice outputs and formal review scores are not yet complete."
+      "In Session 02, defined a pie chart as a part-to-whole display.",
+      "In Session 02, stated that pie-chart categories must be mutually exclusive and fill one total.",
+      "Selected a bar chart for overlapping metrics and explained why separate bars avoid a false composition.",
+      "Completed and revised a bounded conclusion with Item 1, 51.65%, and the total of 88,251,741.",
+      "Needed prompts to complete the transfer explanation and correct the Feynman boundary."
     ],
     "knowledge_gaps": [
-      "Deriving required data from the business decision.",
+      "Deriving required data from the business decision independently.",
       "Independently stating audience, decision, data scope, and metric definitions.",
-      "Separating a share from a causal explanation.",
-      "Completing and revising a full chart-based deliverable."
+      "Separating a share from a causal explanation and from a time trend.",
+      "Completing and revising the full M00 and M01 deliverables.",
+      "Adding a concrete action or investigation step to a chart-based conclusion."
     ],
     "next_gate": "Complete M00 and M01 independently with data scope, conclusion, limitation, and one revision, then earn two 8/10 reviews including one from M02."
   },
@@ -36,9 +45,24 @@
       "status": "provisional",
       "confidence": "low",
       "summary": "Basic chart-relationship reasoning is demonstrated, but independent data framing, practice output, and revision are not yet evidenced."
+    },
+    {
+      "date": "2026-12-03",
+      "trigger": "end the study",
+      "level": "L1",
+      "label_zh": "引导基础",
+      "status": "provisional",
+      "confidence": "medium-low",
+      "summary": "Session 02 reached 8/10. The learner can identify part-to-whole composition, state the conditions for a pie chart, choose a bar chart for overlapping metrics, write a bounded conclusion, and correct a misleading boundary. M00 and the full M01 deliverable remain incomplete."
     }
   ],
-  "review_queue": [],
-  "next_action": "Answer the three recall questions for the November slow-cache composition chart, then replace Item 1 to Item 4 with the real category names.",
+  "review_queue": [
+    {
+      "date": "2026-12-04",
+      "prompt": "When should a pie chart not be used?",
+      "source_session": "02-pie-chart"
+    }
+  ],
+  "next_action": "Observe the M01 chart-selection demo, then write three management questions using different data relationships.",
   "updated_at": "2026-12-03"
 }

@@ -38,7 +38,9 @@ Use this default time budget:
 
 Keep each unit focused on one concept, one decision, and one small output. State the expected time and output at the start of every unit. If a task would take more than 10 minutes, split it before presenting it.
 
-Give the next knowledge frame and task only after the learner completes or submits the current task. If the learner is incomplete, give one minimal correction step that still fits within the current 10-minute unit.
+Use strict sequential delivery. Present exactly one learner-facing task or question at a time, then wait for the learner's answer or submission before presenting the next item. Keep the remaining sequence in the session record or internal plan, but do not display it in the same message. If the learner is incomplete, give one minimal correction step and wait again before moving on.
+
+For a unit that contains observation, recall, practice, explanation, and review, use this order by default: one observation prompt, one recall question, one Socratic question, one practice task, one Feynman prompt, and one review or revision prompt. Do not bundle the three recall questions or the full practice package into one learner-facing message.
 
 ## Study Control Commands
 
@@ -98,6 +100,7 @@ Use English for all future course communication and learning materials unless th
 - 至少展示一个正确版本；涉及选择或改进时，同时展示候选版本或修订前后版本
 - 在图表旁写清“这个图表服务什么问题”和“它可能造成什么误读”
 - 文件保存到 `sessions/<session-id>/demo.html` 或 `demos/`
+- 在要求学员观察或打开演示时，必须在同一条学员可见回复中提供该文件的可点击绝对路径链接。链接必须指向实际生成的 `demo.html` 文件，不能只写相对路径、文件名或“已打开”。
 
 **Charting standard**
 
@@ -111,7 +114,7 @@ Use English for all future course communication and learning materials unless th
 
 ### 3. 回忆检查
 
-先提出 3 个问题：
+按顺序一次提出一个问题。完成当前问题后，再提出下一个问题：
 
 - 一个定义题
 - 一个判断题
@@ -134,7 +137,7 @@ Use English for all future course communication and learning materials unless th
 
 ### 5. 任务说明
 
-给出一个有明确受众、决策场景、数据范围和交付格式的任务。任务必须能在 4-5 分钟内完成，并且和知识介绍、回忆检查、提交说明合计不超过 10 分钟。
+给出一个有明确受众、决策场景、数据范围和交付格式的任务。每次只给出当前最小动作，等学员完成后再补充下一项。任务必须能在 4-5 分钟内完成，并且和知识介绍、回忆检查、提交说明合计不超过 10 分钟。
 
 ### 6. 费曼检查
 
