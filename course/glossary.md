@@ -17,6 +17,12 @@ Use this glossary during the course. Keep definitions short and use the terms co
 | trend | The direction or pattern of change over time. | Revenue increased during the second half of the year. |
 | composition | Showing how parts make up a whole. | What percentage of revenue comes from each channel? |
 | donut chart | A pie chart with a hole in the middle. | The November donut chart shows the total in the middle and each item's share around it. |
+| flow | A quantity or set of records moving between stages, categories, or nodes. | Orders move from visits to leads to completed orders. |
+| Sankey chart | A flow chart whose link width encodes a quantity moving between nodes. | A Sankey chart shows how visits split across channels and outcomes. |
+| alluvial chart | A flow chart that shows category movement across ordered stages or time points. | An alluvial chart shows customers moving between plan tiers each quarter. |
+| chord diagram | A circular chart for many-to-many links between a small set of nodes. | A chord diagram shows cross-region transfers between a few warehouses. |
+| node | A source, intermediate point, or destination in a flow chart. | In a Sankey chart, Paid Search is a source node. |
+| link | A connection between two nodes whose width or value represents a flow. | The link from visits to leads carries 12,400 records. |
 | distribution | Showing how values are spread across observations. | How are order values distributed? |
 | correlation | A relationship in which two variables change together. | Marketing spend and revenue may be correlated. |
 | causation | A relationship in which one factor produces a change in another. | More spending caused more revenue is a causal claim. |

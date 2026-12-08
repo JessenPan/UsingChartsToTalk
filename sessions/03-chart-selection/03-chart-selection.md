@@ -8,17 +8,19 @@ Delivery mode: Sequential single task. Present one learner-facing prompt at a ti
 
 ## Unit goal
 
-Complete the unfinished M01 deliverable by linking each management question to the relationship the reader must recognize.
+Complete the unfinished M01 deliverable by linking each management question to the relationship the reader must recognize, including the distinction between a single-path funnel and a branching Sankey flow.
 
 ## Concept frame and HTML demo
 
-Pending learner observation.
+Flow is a family of relationships, not one chart type. A funnel shows stage drop-off along one path. A Sankey chart shows quantities branching or merging between nodes, with link width encoding the quantity. An alluvial chart shows category movement across ordered stages or periods. A chord diagram shows many-to-many links around a small set of nodes. A process diagram shows a conceptual sequence without requiring quantitative flow.
+
+The catalog explains the selection rule and boundaries in `course/chart-catalog.md`.
 
 Demo: [demo.html](./demo.html)
 
 ## 1. Observation
 
-Prompt: Open the offline demo and switch between Compare, Composition, and Trend. In one short reply, say what becomes easiest to see in each view.
+Prompt: Open the offline demo and switch to Sankey flow. In one short reply, say what the link width makes easiest to see and how that differs from a funnel.
 
 Learner answer:
 

@@ -6,7 +6,7 @@ Status: In progress
 
 ## 0. Concept Frame and HTML Demo
 
-Knowledge frame: A chart is an encoding tool that helps a reader recognize a relationship. First decide whether the reader needs a comparison, trend, composition, distribution, or relationship; then choose the chart form. Compare and Composition use attributed revenue by channel. Trend uses monthly revenue.
+Knowledge frame: A chart is an encoding tool that helps a reader recognize a relationship. First decide whether the reader needs a comparison, trend, composition, distribution, numeric relationship, or flow; then choose the chart form. Compare and Composition use attributed revenue by channel. Trend uses monthly revenue. Flow uses `channel_funnel.csv` when the reader must follow counted records between sources, stages, and outcomes.
 
 Demo: Open [`demo.html`](./demo.html). Switch between Compare, Composition, and Trend before reading the notes. Write down what becomes easy to see in each view.
 
@@ -48,11 +48,11 @@ Time: 30-45 minutes.
 
 Audience and decision: A marketing manager must decide what to investigate before changing next month's channel budgets.
 
-Data: `data/sales_monthly.csv` (January to December 2025) and `data/channel_funnel.csv` (five channels; reporting period not specified). Revenue and spend are in Chinese yuan (CNY).
+Data: `data/sales_monthly.csv` (January to December 2025) and `data/channel_funnel.csv` (five channels; reporting period not specified). Revenue and spend are in Chinese yuan (CNY). Funnel counts can support a Sankey practice only when the record definition and reporting period are stated.
 
 Complete these steps:
 
-1. Write three different management questions. Each question must use a different data relationship.
+1. Write three different management questions. Each question must use a different data relationship. Include one flow question that could use a funnel or Sankey chart.
 2. Choose one chart for each question and give one reason.
 3. Choose one question and make a chart or Markdown sketch.
 4. Write a conclusion in no more than three sentences.

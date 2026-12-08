@@ -3,6 +3,7 @@
 这是一个以实践为主的学习工作区，目标是把以下能力练成可重复的工作流：
 
 - 根据沟通目的选择图表，而不是先画图再找结论
+- 在流程类问题中区分漏斗图、Sankey 图、alluvial 图、chord diagram 和流程图
 - 从数据中提炼清晰、诚实、可行动的观点
 - 用视觉层级减少认知负担
 - 用金字塔结构组织汇报、报告和演示
@@ -25,6 +26,7 @@ python3 scripts/course.py next
 - 数据：`data/sales_monthly.csv`
 - 练习：`sessions/01-chart-selection/01-chart-selection.md`
 - 课程说明：`course/modules/M01-chart-selection.md`
+- 图表关系目录：`course/chart-catalog.md`
 
 ## 当前学习等级
 

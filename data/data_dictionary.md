@@ -21,6 +21,10 @@
 - `revenue`：渠道归因收入，人民币元
 - `spend`：渠道投入，人民币元
 
+## Flow-chart practice note
+
+The channel fields can support a teaching Sankey example when the rows share one reporting period and the stage counts use the same record definition. The supplied file does not state a reporting period or attribution exclusivity, so a Sankey demo must label those limits. The demo treats visits, leads, and orders as stage counts and shows aggregate drop-off after the channel source.
+
 ## 练习限制
 
 这些是教学用合成数据，不代表真实业务。渠道归因口径、客户生命周期价值、毛利、库存和增量贡献都没有提供，因此不能仅凭收入或 ROAS 做完整预算决策。

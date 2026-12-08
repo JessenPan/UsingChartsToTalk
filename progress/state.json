@@ -4,7 +4,7 @@
   "current_module_title": "图表选择：先决定要表达的关系",
   "current_session": "03-chart-selection",
   "status": "in_progress",
-  "mode": "course",
+  "mode": "setting",
   "interaction_mode": "sequential_single_task",
   "interaction_rule": "Present exactly one learner-facing question or task at a time and wait for the response before continuing.",
   "completed_modules": [],
@@ -63,6 +63,6 @@
       "source_session": "02-pie-chart"
     }
   ],
-  "next_action": "Observe the M01 chart-selection demo, then write three management questions using different data relationships.",
-  "updated_at": "2026-12-03"
+  "next_action": "Review the updated chart relationship catalog and M01 flow demo before resuming course mode.",
+  "updated_at": "2026-12-08"
 }

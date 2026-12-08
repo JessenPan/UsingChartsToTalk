@@ -66,6 +66,7 @@
       <button data-view="compare" aria-pressed="true">Compare</button>
       <button data-view="share" aria-pressed="false">Composition</button>
       <button data-view="trend" aria-pressed="false">Trend</button>
+      <button data-view="sankey" aria-pressed="false">Sankey flow</button>
     </div>
 
     <section class="layout">
@@ -90,6 +91,13 @@
     const channels = [
       ['Paid Search', 176640], ['Social Media', 103530], ['Content Marketing', 96320],
       ['Customer Retention', 203300], ['Partners', 88200]
+    ];
+    const funnel = [
+      { name: 'Paid Search', impressions: 840000, visits: 50400, leads: 6120, orders: 1840 },
+      { name: 'Social Media', impressions: 1260000, visits: 44100, leads: 4980, orders: 1190 },
+      { name: 'Content Marketing', impressions: 410000, visits: 28700, leads: 3920, orders: 1120 },
+      { name: 'Customer Retention', impressions: 260000, visits: 33800, leads: 6750, orders: 2140 },
+      { name: 'Partners', impressions: 530000, visits: 31800, leads: 4210, orders: 980 }
     ];
     const months = [
       ['Jan', 182000], ['Feb', 176000], ['Mar', 205000], ['Apr', 218000],
@@ -196,9 +204,55 @@
       }, true);
     }
 
+    function drawSankey() {
+      title.textContent = 'Where do channel visits go?';
+      subtitle.textContent = 'Flow count in records · Reporting period unspecified';
+      question.textContent = 'If the manager needs to see branching and drop-off from channel sources to outcomes, what should the reader follow?';
+      fit.textContent = 'Use a Sankey chart when link width should show a quantity moving between sources, stages, and outcomes. This example makes the drop-off at each stage visible.';
+      risk.textContent = 'The chart needs one defined unit and scope. It shows counted flow, but it does not prove that a channel caused the outcome or that the channel rows are mutually exclusive.';
+      const totals = funnel.reduce((sum, row) => ({
+        visits: sum.visits + row.visits,
+        leads: sum.leads + row.leads,
+        orders: sum.orders + row.orders
+      }), { visits: 0, leads: 0, orders: 0 });
+      const nodes = [
+        ...funnel.map(row => ({ name: row.name })),
+        { name: 'Visits' }, { name: 'No lead' }, { name: 'Leads' }, { name: 'No order' }, { name: 'Orders' }
+      ];
+      const links = [];
+      funnel.forEach(row => {
+        links.push({ source: row.name, target: 'Visits', value: row.visits });
+      });
+      links.push({ source: 'Visits', target: 'Leads', value: totals.leads });
+      links.push({ source: 'Visits', target: 'No lead', value: totals.visits - totals.leads });
+      links.push({ source: 'Leads', target: 'Orders', value: totals.orders });
+      links.push({ source: 'Leads', target: 'No order', value: totals.leads - totals.orders });
+      chart.setOption({
+        ...commonOption(),
+        tooltip: { trigger: 'item', formatter: params => params.dataType === 'edge'
+          ? `${params.data.source} → ${params.data.target}<br><strong>${params.data.value.toLocaleString('en-US')} records</strong>`
+          : `${params.name}` },
+        series: [{
+          type: 'sankey',
+          left: 10,
+          right: 100,
+          top: 18,
+          bottom: 18,
+          nodeWidth: 20,
+          nodeGap: 14,
+          draggable: false,
+          emphasis: { focus: 'adjacency' },
+          data: nodes,
+          links: links.filter(link => link.value > 0),
+          label: { color: '#172033', fontWeight: 700 },
+          lineStyle: { color: 'gradient', curveness: 0.5, opacity: 0.38 }
+        }]
+      }, true);
+    }
+
     function render(view) {
       document.querySelectorAll('button[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
-      ({ compare: drawCompare, share: drawShare, trend: drawTrend })[view]();
+      ({ compare: drawCompare, share: drawShare, trend: drawTrend, sankey: drawSankey })[view]();
     }
 
     document.querySelectorAll('button[data-view]').forEach(button => button.addEventListener('click', () => render(button.dataset.view)));
